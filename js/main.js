@@ -185,26 +185,4 @@ if (fancy) {
     card.style.transform = `perspective(900px) translateY(-12px) scale(1.02) rotateX(${((.5 - y) * 12).toFixed(2)}deg) rotateY(${((x - .5) * 14).toFixed(2)}deg)`;
   });
   gameGrid?.addEventListener('pointerleave', untilt);
-
-  /* ── Cursor ring (eases toward the pointer, sleeps when it catches up) ── */
-  const ring = document.createElement('div');
-  ring.className = 'cursor';
-  ring.setAttribute('aria-hidden', 'true');
-  document.body.append(ring);
-  let mx = -100, my = -100, rx = mx, ry = my, following = false;
-  const follow = () => {
-    rx += (mx - rx) * .35; ry += (my - ry) * .35;
-    ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
-    following = Math.abs(mx - rx) + Math.abs(my - ry) > .2;
-    if (following) requestAnimationFrame(follow);
-  };
-  addEventListener('pointermove', e => {
-    mx = e.clientX; my = e.clientY;
-    ring.classList.add('on');
-    if (!following) { following = true; requestAnimationFrame(follow); }
-  }, { passive: true });
-  document.addEventListener('pointerover', e => ring.classList.toggle('hover', !!e.target.closest('a, button, .game, .sticker, .char')));
-  document.addEventListener('pointerdown', () => ring.classList.add('press'));
-  document.addEventListener('pointerup', () => ring.classList.remove('press'));
-  root.addEventListener('pointerleave', () => ring.classList.remove('on'));
 }
