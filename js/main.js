@@ -193,7 +193,7 @@ if (fancy) {
   document.body.append(ring);
   let mx = -100, my = -100, rx = mx, ry = my, following = false;
   const follow = () => {
-    rx += (mx - rx) * .2; ry += (my - ry) * .2;
+    rx += (mx - rx) * .35; ry += (my - ry) * .35;
     ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
     following = Math.abs(mx - rx) + Math.abs(my - ry) > .2;
     if (following) requestAnimationFrame(follow);
