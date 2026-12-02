@@ -133,13 +133,6 @@ body.dark .band { border-color:#03050a; }
 /* Magnetic buttons */
 .magnetic { transition:translate .35s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease),background .25s ease,color .25s ease,border-color .25s ease; }
 
-/* Cursor ring */
-.cursor { position:fixed; left:0; top:0; z-index:200; width:30px; height:30px; margin:-15px 0 0 -15px; border:2px solid var(--blue); border-radius:50%; pointer-events:none; opacity:0; transition:opacity .3s ease, scale .3s var(--ease), background .25s ease; }
-.cursor.on { opacity:.85; }
-.cursor.hover { scale:1.5; background:rgba(57,118,246,.12); }
-.cursor.press { scale:.85; }
-body.dark .cursor { border-color:var(--yellow); }
-body.dark .cursor.hover { background:rgba(246,255,59,.1); }
 
 /* Theme switch: circle paint reveal */
 ::view-transition-old(root), ::view-transition-new(root) { animation:none; mix-blend-mode:normal; }
